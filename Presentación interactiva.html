@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Brecha Digital y Deserción | Presentación</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Web Speech API integrada -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e9f0f5 0%, #f5f7fb 100%);
+            color: #1e2f3e;
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* BARRA DE PROGRESO HEADER */
+        .progress-header {
+            background: #ffffffcc;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 32, 64, 0.08);
+            padding: 0.75rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            z-index: 20;
+        }
+
+        .logo-area h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            background: linear-gradient(120deg, #0b4f6c, #1e7a5c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .logo-area p {
+            font-size: 0.7rem;
+            color: #4a627a;
+        }
+
+        .progress-container {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 1rem;
+        }
+        .progress-bar-bg {
+            background-color: #e2e8f0;
+            border-radius: 40px;
+            height: 8px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #1e7a5c, #2c9b7a);
+            width: 0%;
+            height: 100%;
+            border-radius: 40px;
+            transition: width 0.3s ease;
+        }
+        .slide-counter {
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: #eef2f6;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            color: #1e5a6e;
+        }
+
+        /* NAVEGACIÓN */
+        .nav-buttons {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+        .nav-btn {
+            background: #f0f4f9;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            color: #1f5e6e;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .nav-btn i {
+            margin: 0 4px;
+        }
+        .nav-btn:hover:not(:disabled) {
+            background: #e0e8f0;
+            transform: scale(0.97);
+        }
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* REPRODUCTOR VOZ */
+        .audio-zone {
+            background: #ffffffd9;
+            border-radius: 60px;
+            padding: 0.3rem 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+        }
+        .audio-zone button {
+            background: #1e7a5c;
+            border: none;
+            color: white;
+            width: 34px;
+            height: 34px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .audio-zone button:hover {
+            background: #0e5e46;
+        }
+        .voice-status {
+            font-size: 0.7rem;
+            color: #2c5a66;
+        }
+
+        /* MAIN SLIDES */
+        .slides-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        .slide {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 45px -12px rgba(0,32,64,0.2);
+            padding: 2rem 2.2rem;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .slide h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            background: linear-gradient(125deg, #134b5e, #1d7a63);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        .slide h2 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #1f5e6e;
+            border-left: 5px solid #2c9b7a;
+            padding-left: 1rem;
+            margin: 1rem 0 1rem 0;
+        }
+        .slide h3 {
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: #1f4f5e;
+            margin-top: 0.8rem;
+        }
+
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.3rem;
+            margin: 2rem 0 1rem;
+        }
+        .topic-card {
+            background: #f8fbfe;
+            border-radius: 1.5rem;
+            padding: 1rem 1.3rem;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #dee6ef;
+            transition: all 0.2s;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.02);
+        }
+        .topic-card i {
+            font-size: 2rem;
+            color: #1e7a5c;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .topic-card span {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .topic-card.active-card {
+            background: #e4f3ee;
+            border-left: 4px solid #1e7a5c;
+            transform: translateY(-2px);
+        }
+        .topic-card:hover {
+            background: #ecf5f1;
+            transform: translateY(-3px);
+        }
+
+        .detective-game {
+            background: #f0f6fa;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+        .quiz-option {
+            background: white;
+            margin: 0.7rem 0;
+            padding: 0.9rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            border: 1px solid #cbdde9;
+            transition: 0.1s;
+        }
+        .quiz-option:hover {
+            background: #eef3fc;
+        }
+        .game-locked-msg {
+            font-weight: 500;
+            margin-top: 1rem;
+            color: #2c6e5c;
+        }
+
+        .btn-continuar {
+            background: #1e7a5c;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            margin-top: 1.2rem;
+            font-weight: 600;
+        }
+        hr {
+            margin: 1rem 0;
+        }
+        .referencias {
+            font-size: 0.8rem;
+            line-height: 1.4;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        @media (max-width: 700px) {
+            .slide { padding: 1.5rem; }
+            .slide h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-header">
+    <div class="logo-area">
+        <h2><i class="fas fa-chalkboard-user"></i> Brecha digital · Ruralidad</h2>
+        <p>kiwyst</p>
+    </div>
+    <div class="progress-container">
+        <div class="progress-bar-bg"><div class="progress-fill" id="progressFill"></div></div>
+        <div style="display: flex; justify-content: space-between; margin-top: 6px;">
+            <span style="font-size:0.7rem">Inicio</span>
+            <span style="font-size:0.7rem" id="slideCounterDisplay">Slide 1 / 19</span>
+            <span style="font-size:0.7rem">Cierre</span>
+        </div>
+    </div>
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prevSlideBtn"><i class="fas fa-arrow-left"></i> Retroceder</button>
+        <button class="nav-btn" id="nextSlideBtn">Avanzar <i class="fas fa-arrow-right"></i></button>
+    </div>
+    <div class="audio-zone">
+        <button id="playNarrationBtn"><i class="fas fa-ear-listen"></i></button>
+        <button id="stopNarrationBtn"><i class="fas fa-stop"></i></button>
+        <span class="voice-status" id="voiceStatus">🔊 Narración</span>
+    </div>
+</div>
+
+<div class="slides-container" id="slidesContainer">
+    <!-- El contenido será inyectado dinámicamente con JS -->
+</div>
+
+<script>
+    // ---------- DEFINICIÓN DE DIAPOSITIVAS (SLIDES) ----------
+    const slidesData = [
+        {   // 1: Presentación título
+            html: `<h1>📱 Brecha Digital y Deserción<br>en la Educación Superior Virtual</h1>
+                   <div style="margin-top: 2rem; border-top: 2px dashed #cbdde9; padding-top: 1.2rem;">
+                   <p><strong>Asignatura:</strong> Seminario de Investigación</p>
+                   <p><strong>Docente:</strong> Karen Nathaly Carmona</p>
+                   <p><strong>Estudiantes:</strong> Laura Victoria Murcia Díaz; Leicy Karina Orejuela Polindara; Isabel Cristina Ruano Arias; Kewym Stiven Moriano Martinez</p>
+                   <p><i class="fas fa-calendar-alt"></i> Mayo 2026 · UNAD ECEDU</p>
+                   </div>`,
+            textoVoz: "Diapositiva 1. Brecha Digital y Deserción en la Educación Superior Virtual. Asignatura Seminario de Investigación, docente Karen Nathaly Carmona, estudiantes: Leicy Karina Orejuela, Isabel Cristina Ruano, Kewym Stiven Moriano y Laura Victoria Murcia. Universidad Nacional Abierta y a Distancia, mayo 2026."
+        },
+        {   // 2
+            html: `<h2>🔍 Investigación aplicada en contextos rurales de educación superior virtual</h2>
+                   <p style="font-size:1.2rem; margin: 1rem 0;">Un estudio cualitativo y argumentativo que integra contextualización, delimitación, estudios y preguntas que invitan a la reflexión institucional educativa.</p>
+                   <div class="detective-game" style="background: #eef2f0;"><i class="fas fa-leaf"></i> Enfoque: Analizar la incidencia de los rezagos digitales en la permanencia universitaria.</div>`,
+            textoVoz: "Investigación aplicada en contextos rurales de educación superior virtual. Un estudio cualitativo y argumentativo que integra contextualización, delimitación, estudios y preguntas que invitan a la reflexión institucional educativa."
+        },
+        {   // 3
+            html: `<h2>📄 Texto investigativo</h2>
+                   <p style="font-size:1.1rem; background:#ebf3f0; padding:1.2rem; border-radius:1rem;">La influencia de las competencias digitales en estudiantes rurales sobre la deserción académica en programas de pregrado virtual UNAD (2025). La virtualidad exige alfabetización digital que, en el contexto rural, se obstaculiza por transición desigual, déficit en manejo de plataformas, inestabilidad eléctrica y baja fluidez tecnológica.</p>`,
+            textoVoz: "La influencia de las competencias digitales en los estudiantes de la ruralidad, en los niveles de deserción académica en los programas de pregrado virtuales ofertados por la UNAD en el año 2025. La virtualidad exige alfabetización digital que, en el contexto rural, se ve obstaculizada por transición desigual, déficit en manejo de plataformas, inestabilidad eléctrica y baja fluidez tecnológica."
+        },
+        {   // 4
+            html: `<h2>❓ ¿La paradoja?</h2><div style="font-size:2rem; font-weight:600; margin:2rem 0;">Un modelo diseñado para incluir termina excluyendo por barreras instrumentales.</div><i class="fas fa-scale-balanced" style="font-size:3rem; color:#1e7a5c;"></i>`,
+            textoVoz: "La paradoja. Un modelo diseñado para incluir termina excluyendo por barreras instrumentales."
+        },
+        {   // 5 Contexto general
+            html: `<h2>🌾 Contexto general</h2><p style="margin-top:1rem;">La educación superior mediada por TIC ha crecido, pero estudiantes rurales enfrentan barreras: limitada conectividad (acceso a internet fijo solo 12,4%), insuficiente formación en competencias digitales durante la educación media. Factores socioeconómicos, culturales e institucionales dificultan adaptación y aumentan riesgo de deserción.</p>`,
+            textoVoz: "Contexto general. La educación superior mediada por las TIC ha experimentado un crecimiento significativo y los estudiantes rurales continúan enfrentando importantes barreras, como la limitada conectividad reflejada en un acceso a internet fijo de apenas el 12,4 por ciento y la insuficiente formación en competencias digitales durante la educación media, afectando su desempeño y elevando el riesgo de deserción."
+        },
+        {   // 6 JUEGO DETECTIVE VACÍOS (verdadero/falso bloqueado para pasar a slide 7)
+            html: `<h2>🕵️‍♀️ Juego de Detectives: Vacíos investigativos</h2>
+                   <div class="detective-game" id="quizGameArea"></div>
+                   <div id="quizUnlockMsg" class="game-locked-msg"></div>
+                   <button id="quizNextBtn" class="btn-continuar" style="display:none;">🔓 Desbloquear y avanzar →</button>`,
+            textoVoz: "Juego de detectives: Verdades y falsedades sobre la brecha digital. Responde correctamente las tres preguntas para desbloquear la siguiente diapositiva.",
+            customInit: "quiz"
+        },
+        {   // 7 Cards seleccionables (Justificación, Situación, Contradicciones, Evento1, Evento2)
+            html: `<h2>📌 Planteamiento del problema</h2><div class="card-grid" id="topicNavGrid"></div><div id="dynamicCardContent" style="margin-top: 1.5rem; background:#fafcff; border-radius: 1.5rem; padding: 1.2rem;"></div>`,
+            textoVoz: "Planteamiento del problema. Selecciona entre justificación, contradicciones, eventos y situación para explorar los ejes del estudio. Puedes navegar entre estos temas mediante los iconos.",
+            customInit: "cardTopics"
+        },
+        {   // 8 justificación (dentro de cards)
+            html: `<h2>📖 Justificación</h2><p>La educación superior virtual exige alfabetización digital. Los estudiantes rurales enfrentan dificultad al iniciar para interactuar con plataforma UNAD. Tal escenario motiva el análisis de la incidencia real de estos rezagos digitales en la deserción académica.</p>`,
+            textoVoz: "Justificación. La educación superior virtual exige alfabetización digital, los estudiantes rurales enfrentan dificultad para interactuar con la plataforma, motivando el análisis de incidencia de rezagos digitales en la deserción."
+        },
+        {   // 9 contradicciones
+            html: `<h2>⚖️ Contradicciones</h2><p>Los discursos institucionales promueven calidad, innovación, autonomía, permanencia e inclusión. Pero persisten barreras de conectividad, dispositivos limitados y pedagogías tradicionales. La virtualidad elimina distancia geográfica pero erige muros digitales.</p>`,
+            textoVoz: "Contradicciones. Los discursos institucionales promueven calidad, inclusión y autonomía, pero persisten barreras de conectividad, dispositivos limitados. La virtualidad elimina distancia pero erige muros digitales."
+        },
+        {   // 10 Evento 1
+            html: `<h2>📉 Evento 1: Niveles de competencias digitales al ingreso</h2><p>Los estudiantes rurales llegan a la UNAD con rezagos en habilidades digitales, desconociéndose el nivel de frustración técnica y su impacto en la permanencia. No existen instrumentos de medición adaptados.</p>`,
+            textoVoz: "Evento uno: Los niveles de competencias digitales al ingreso. Estudiantes rurales llegan con rezagos, se desconoce la frustración técnica e impacto. No hay instrumentos de medición adaptados."
+        },
+        {   // 11 Evento 2
+            html: `<h2>📊 Evento 2: Niveles de deserción = exclusión silenciosa</h2><p>Los niveles de deserción durante 2025, relación con Evento 1. No es falta de interés, sino frustración acumulada ante la plataforma virtual (García Areto, 2019).</p>`,
+            textoVoz: "Evento dos: niveles de deserción igual a exclusión silenciosa. Relación directa con rezago digital. No es falta de interés sino frustración acumulada."
+        },
+        {   // 12 Situación
+            html: `<h2>🏞️ Situación actual</h2><p>Existe marcado rezago digital de estudiantes rurales frente al modelo virtual UNAD. Esta brecha genera barrera crítica durante la adaptación, detonante de deserción. Falta de orientación, complejidad digital. Urge pasar del acceso tecnológico a verdadera inclusión.</p>`,
+            textoVoz: "Situación. Rezago digital marcado, genera barrera crítica en la adaptación y deserción. Hace falta orientación. Urgente convertir virtualidad en puente."
+        },
+        {   // 13 Datos relevantes
+            html: `<h2>📊 Datos relevantes de la investigación</h2><ul style="margin:1rem 0 0 1.5rem;"><li>📉 Deserción nacional >50% en 2025 (Mineducación)</li><li>📡 UNAD proyecta reducir deserción 18% vía analítica predictiva</li><li>⚡ Brecha: estudiantes rurales sin fluidez tecnológica + inestabilidad eléctrica</li><li>🧠 Frustración técnica como factor psicosocial no medido</li></ul>`,
+            textoVoz: "Datos relevantes de la investigación: deserción nacional supera el 50 por ciento. UNAD proyecta reducir deserción 18% con analítica predictiva. Persiste brecha eléctrica y falta de fluidez."
+        },
+        {   //14 Política vs implementación
+            html: `<h2>🏛️ Política vs. Implementación</h2><p>Mientras la UNAD apuesta por analítica predictiva (Plan Desarrollo 2025: reducir deserción 18%), se ignora el choque entre herramientas automatizadas y el rezago digital real que viven los estudiantes rurales.</p>`,
+            textoVoz: "Política versus implementación. Mientras UNAD apuesta por analítica predictiva para reducir deserción 18 por ciento, se ignora el choque entre herramientas automatizadas y el rezago digital real de estudiantes rurales."
+        },
+        {   //15 instrumentos
+            html: `<h2>🔧 Instrumentos</h2><p><strong>No hay herramientas validadas</strong> para medir competencias digitales en población rural que accede a pregrado virtual.</p><hr><h2>📉 Línea base</h2><p>Se desconoce el nivel exacto de competencias digitales al momento del ingreso.</p>`,
+            textoVoz: "Instrumentos: no hay herramientas validadas para medir competencias digitales en población rural. Línea base: se desconoce nivel exacto de competencias digitales al ingreso."
+        },
+        {   //16 mecanismos psicosociales
+            html: `<h2>🧠 Mecanismos psicosociales</h2><p>Desconocimiento de cómo la frustración técnica se traduce en abandono, sin estudios empíricos.</p><hr><h2>📅 Deserción por periodo</h2><p>Relación entre nivel competencia digital y deserción por etapas académicas inexploradas.</p>`,
+            textoVoz: "Mecanismos psicosociales: desconocimiento de cómo la frustración técnica se traduce en abandono. Deserción por periodo: relación entre nivel competencia digital y etapas académicas inexploradas."
+        },
+        {   //17 pregunta
+            html: `<h2>❓ Por ende... Nuestra pregunta de investigación es:</h2><div style="background:#eef2f0; border-radius:2rem; padding:1.8rem; margin-top:1rem;"><i class="fas fa-quote-left"></i> ¿Cómo influyen los niveles de competencias digitales de estudiantes rurales en la deserción académica durante los primeros periodos de pregrado virtual en la UNAD?</div>`,
+            textoVoz: "Nuestra pregunta de investigación: ¿Cómo influyen los niveles de competencias digitales de estudiantes rurales en la deserción académica durante los primeros periodos de pregrado virtual en la UNAD?"
+        },
+        {   //18 juego adicional? pero cumplo referencia -> 19 Referencias
+            html: `<h2>📚 Referencias (APA 7)</h2><div class="referencias"><ul><li>Alcocer, M; Hernández, C. (2020). El problema de Investigación.</li><li>Alverde Medina et al. (2025). Uso TIC contextos rurales.</li><li>Chuqui-Aules et al. (2025). Acceso equitativo TIC.</li><li>García Aretio, L. (2019). Abandono estudios distancia. RIED.</li><li>Murcia Agudelo & Ramírez Angulo (2015). Motivos deserción virtual.</li><li>UNAD (2025). Informe Plan Desarrollo 2025.</li><li>Sotelo-Núñez et al. (2024). Competencia digital estudiantes.</li><li>Otros autores según documento original.</li></ul><p>Para más detalle consultar PDF original.</p></div>`,
+            textoVoz: "Referencias bibliográficas en APA 7. Autores como García Aretio, Alverde Medina, UNAD 2025, entre otros documentos base."
+        }
+    ];
+
+    let currentIndex = 0;  // 0-based
+    let quizCompleted = false; // solo para slide 6
+    let currentCardTopic = "justificacion"; // control de card en slide7
+
+    // Funciones de render y navegación
+    function updateProgress() {
+        const total = slidesData.length;
+        const percent = ((currentIndex+1)/total)*100;
+        document.getElementById('progressFill').style.width = `${percent}%`;
+        document.getElementById('slideCounterDisplay').innerText = `Slide ${currentIndex+1} / ${total}`;
+        const prevBtn = document.getElementById('prevSlideBtn');
+        const nextBtn = document.getElementById('nextSlideBtn');
+        prevBtn.disabled = (currentIndex === 0);
+        // regla: slide 6 requiere quizCompleted para avanzar
+        if (currentIndex === 5 && !quizCompleted) nextBtn.disabled = true;
+        else nextBtn.disabled = false;
+
+        if (currentIndex === 6) {
+            // dentro de la slide de cards no se bloquea siguiente, pero solo si estamos en la 12? La consigna: puede continuar a la 13 al estar en presentación 12 (slide index 11 - situación)
+            // Permitimos avanzar siempre y cuando desde cualquier lugar. sin embargo cumplimos el requisito adicional: entre diapositivas 8-12 cards, pero el bloqueo real no es necesario más que avanzar. se permite.
+        }
+        // si estamos en slide 7 (index6) y la navegación de cards interna, no bloquea global.
+    }
+
+    function renderSlide() {
+        const container = document.getElementById('slidesContainer');
+        const slide = slidesData[currentIndex];
+        container.innerHTML = `<div class="slide">${slide.html}</div>`;
+        if (slidesData[currentIndex].customInit === "quiz") renderQuizGame();
+        if (slidesData[currentIndex].customInit === "cardTopics") renderCardTopicsInterface();
+        updateProgress();
+        // Detener narración al cambiar de slide
+        if(window.speechSynthesis) window.speechSynthesis.cancel();
+        document.getElementById('voiceStatus').innerText = '🔊 Listo';
+    }
+
+    // JUEGO Verdadero/Falso
+    function renderQuizGame() {
+        const gameDiv = document.getElementById('quizGameArea');
+        if(!gameDiv) return;
+        const questions = [
+            {text: "Según el planteamiento, el rezago digital afecta desproporcionadamente a estudiantes rurales y puede generar frustración.", correct: true},
+            {text: "La UNAD ya ha identificado con precisión el nivel de competencias digitales en ingreso de estudiantes rurales.", correct: false},
+            {text: "García Areto (2019) señala que el abandono se fundamenta en formación previa insuficiente y déficit digitales.", correct: true}
+        ];
+        let userAnswers = [null, null, null];
+        const msgDiv = document.getElementById('quizUnlockMsg');
+        const nextQuizBtn = document.getElementById('quizNextBtn');
+        function checkAllComplete() {
+            if(userAnswers.every(v=> v !== null) && userAnswers[0]===true && userAnswers[1]===false && userAnswers[2]===true) {
+                quizCompleted = true;
+                if(msgDiv) msgDiv.innerHTML = "✅ ¡Éxito! Has superado el juego. Puedes continuar.";
+                if(nextQuizBtn) nextQuizBtn.style.display = "inline-block";
+                // habilitar navegación global
+                const nextBtn = document.getElementById('nextSlideBtn');
+                if(nextBtn) nextBtn.disabled = false;
+                updateProgress();
+            } else if(userAnswers.every(v=> v !== null)) {
+                if(msgDiv) msgDiv.innerHTML = "❌ Respuestas incorrectas. Revisa el planteamiento y texto. Vuelve a intentarlo seleccionando las correctas.";
+                if(nextQuizBtn) nextQuizBtn.style.display = "none";
+                quizCompleted = false;
+                const nextBtn = document.getElementById('nextSlideBtn');
+                if(nextBtn) nextBtn.disabled = true;
+            } else {
+                if(msgDiv) msgDiv.innerHTML = "🎯 Responde las tres preguntas de Verdadero (V) o Falso (F).";
+                if(nextQuizBtn) nextQuizBtn.style.display = "none";
+                quizCompleted = false;
+                if(document.getElementById('nextSlideBtn')) document.getElementById('nextSlideBtn').disabled = true;
+            }
+        }
+        function buildQuiz() {
+            gameDiv.innerHTML = "";
+            questions.forEach((q, idx) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = 'quiz-option';
+                optDiv.innerHTML = `<strong>${idx+1}.</strong> ${q.text} <br><span style="display:flex; gap:1rem; margin-top:8px;"><button class="quizTrue" data-qidx="${idx}" data-val="true">✅ Verdadero</button> <button class="quizFalse" data-qidx="${idx}" data-val="false">❌ Falso</button></span>`;
+                gameDiv.appendChild(optDiv);
+            });
+            gameDiv.querySelectorAll('.quizTrue, .quizFalse').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const val = btn.getAttribute('data-val') === 'true';
+                    const qidx = parseInt(btn.getAttribute('data-qidx'));
+                    userAnswers[qidx] = val;
+                    // feedback sonido
+                    const audioC = new Audio('https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3');
+                    if(val === questions[qidx].correct) {
+                        if(audioC) audioC.play().catch(e=>console.log);
+                        alert("¡Correcto!");
+                    } else {
+                        const wrongSound = new Audio('https://www.soundjay.com/misc/sounds/failure-drum-01.mp3');
+                        if(wrongSound) wrongSound.play().catch(e=>console.log);
+                        alert("Incorrecto, revisa el texto.");
+                    }
+                    checkAllComplete();
+                });
+            });
+        }
+        buildQuiz();
+        if(nextQuizBtn) nextQuizBtn.onclick = () => { if(quizCompleted) nextSlide(); };
+    }
+
+    // CARDS entre justificación, contradicciones, evento1, evento2, situación (slide7)
+    function renderCardTopicsInterface() {
+        const grid = document.getElementById('topicNavGrid');
+        const contentDiv = document.getElementById('dynamicCardContent');
+        const topics = [
+            {id:"justificacion", icon:"fas fa-clipboard-list", label:"Justificación", slideIdx:7},
+            {id:"contradicciones", icon:"fas fa-balance-scale", label:"Contradicciones", slideIdx:8},
+            {id:"evento1", icon:"fas fa-chart-line", label:"Evento 1", slideIdx:9},
+            {id:"evento2", icon:"fas fa-user-graduate", label:"Evento 2", slideIdx:10},
+            {id:"situacion", icon:"fas fa-city", label:"Situación", slideIdx:11}
+        ];
+        grid.innerHTML = "";
+        topics.forEach(t => {
+            const card = document.createElement('div');
+            card.className = 'topic-card';
+            if(currentCardTopic === t.id) card.classList.add('active-card');
+            card.innerHTML = `<i class="${t.icon}"></i><span>${t.label}</span>`;
+            card.onclick = () => {
+                currentCardTopic = t.id;
+                const slideContent = slidesData[t.slideIdx].html;
+                contentDiv.innerHTML = slideContent;
+                renderCardTopicsInterface(); 
+            };
+            grid.appendChild(card);
+        });
+        // mostrar contenido activo
+        const activeSlide = topics.find(t=>t.id===currentCardTopic);
+        if(activeSlide) contentDiv.innerHTML = slidesData[activeSlide.slideIdx].html;
+    }
+
+    // Navegación
+    function nextSlide() {
+        if(currentIndex === 5 && !quizCompleted) {
+            alert("Completa el juego de detectives (verdadero/falso) para continuar.");
+            return;
+        }
+        if(currentIndex + 1 < slidesData.length) {
+            currentIndex++;
+            renderSlide();
+        }
+    }
+    function prevSlide() {
+        if(currentIndex > 0) {
+            currentIndex--;
+            renderSlide();
+        }
+    }
+
+    // Narración con Web Speech
+    let currentUtterance = null;
+    function speakSlide() {
+        if(window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+            const text = slidesData[currentIndex].textoVoz;
+            if(!text) return;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'es-ES';
+            utterance.rate = 0.95;
+            currentUtterance = utterance;
+            utterance.onend = () => { document.getElementById('voiceStatus').innerText = '✅ Narración finalizada'; };
+            utterance.onerror = () => { document.getElementById('voiceStatus').innerText = '⚠️ Error voz'; };
+            window.speechSynthesis.speak(utterance);
+            document.getElementById('voiceStatus').innerText = '🔊 Narrando...';
+        } else { alert("Su navegador no soporta narración"); }
+    }
+    function stopSpeech() {
+        if(window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+            document.getElementById('voiceStatus').innerText = '⏹️ Detenido';
+        }
+    }
+
+    // Eventos iniciales
+    document.addEventListener('DOMContentLoaded', () => {
+        renderSlide();
+        document.getElementById('prevSlideBtn').addEventListener('click', prevSlide);
+        document.getElementById('nextSlideBtn').addEventListener('click', nextSlide);
+        document.getElementById('playNarrationBtn').addEventListener('click', speakSlide);
+        document.getElementById('stopNarrationBtn').addEventListener('click', stopSpeech);
+    });
+</script>
+</body>
+</html>
